@@ -9,8 +9,6 @@ saveAsDraft: false
 enableToc: true
 ---
 
-*By Damien Burks | The DevSec Blueprint | December 18, 2026*
-
 *Originally published on [The DevSec Blueprint](https://devsecblueprint.com/walkthroughs/self-hosting-kiro-crew).*
 
 The idea for this walkthrough came from my time at AWS re:Invent 2026. I attended a workshop called **Build your own crew: hands-on with Kiro Crew (DVT409-R1)**, led by Megan Sattler and Ryan Tan from AWS.
