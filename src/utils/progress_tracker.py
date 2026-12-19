@@ -4,7 +4,7 @@ Progress tracking and summary utilities for content publishing operations.
 
 import logging
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Union
 from rich.console import Console
 from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn, TaskProgressColumn
 from rich.table import Table
@@ -21,7 +21,7 @@ class OperationResult:
     action: str  # 'created', 'updated', 'skipped', 'deleted', 'failed'
     success: bool
     error_message: Optional[str] = None
-    article_id: Optional[str] = None
+    article_id: Optional[Union[str, int]] = None
     url: Optional[str] = None
 
 
@@ -183,8 +183,10 @@ class ProgressTracker:
                         error_msg = error_msg[:27] + "..."
                     errors.append(f"{result.platform}: {error_msg}")
                 else:
-                    id_or_url = result.url or result.article_id or "-"
-                    if id_or_url != "-" and len(id_or_url) > 20:
+                    id_or_url = result.url or (
+                        str(result.article_id) if result.article_id is not None else "-"
+                    )
+                    if len(id_or_url) > 20:
                         id_or_url = id_or_url[:17] + "..."
                     details.append(f"{result.platform}: {id_or_url}")
             
