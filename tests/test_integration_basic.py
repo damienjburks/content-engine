@@ -178,3 +178,39 @@ Final content.
     assert "Section 1" in toc
     assert "Subsection 1.1" in toc
     assert "Section 2" in toc
+
+
+def test_publish_only_mode_preserves_existing_articles(monkeypatch):
+    """Publish normally while skipping the deletion pass when requested."""
+    from unittest.mock import Mock
+
+    from src import main as entrypoint
+
+    publisher = Mock()
+    publisher.validate_configuration.return_value = {"devto": True, "hashnode": True}
+    monkeypatch.setattr(entrypoint, "load_dotenv", lambda: None)
+    monkeypatch.setattr(entrypoint, "PostPublisher", lambda: publisher)
+    monkeypatch.setenv("PUBLISH_ONLY", "true")
+
+    entrypoint.main()
+
+    publisher.remove_deleted_articles.assert_not_called()
+    publisher.publish_to_all_platforms.assert_called_once_with()
+
+
+def test_publish_and_remove_mode_preserves_existing_cli_behavior(monkeypatch):
+    """The default CLI behavior still supports intentional article removal."""
+    from unittest.mock import Mock
+
+    from src import main as entrypoint
+
+    publisher = Mock()
+    publisher.validate_configuration.return_value = {"devto": True}
+    monkeypatch.setattr(entrypoint, "load_dotenv", lambda: None)
+    monkeypatch.setattr(entrypoint, "PostPublisher", lambda: publisher)
+    monkeypatch.delenv("PUBLISH_ONLY", raising=False)
+
+    entrypoint.main()
+
+    publisher.remove_deleted_articles.assert_called_once_with()
+    publisher.publish_to_all_platforms.assert_called_once_with()

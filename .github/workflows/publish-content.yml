@@ -68,6 +68,7 @@ jobs:
         MARKDOWN_FILE_PATTERN: "blogs/*.md"
         EXCLUDE_FILES: "README.md"
         SKIP_DELETION_ON_PERMISSION_ERROR: "true"
+        PUBLISH_ONLY: "true"
       run: |
         echo "🚀 Starting content publication..."
         uv run python -m src.main

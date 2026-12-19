@@ -625,8 +625,11 @@ def main():
 
         logging.debug(f"Publishing to platforms: {successful_platforms}")
 
-        # Remove articles for deleted markdown files
-        publisher.remove_deleted_articles()
+        # Publish-only runs must preserve articles outside the local repository.
+        if os.environ.get("PUBLISH_ONLY", "false").lower() == "true":
+            logging.info("Publish-only mode: skipping article removal")
+        else:
+            publisher.remove_deleted_articles()
 
         # Publish to all configured platforms
         publisher.publish_to_all_platforms()

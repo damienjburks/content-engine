@@ -51,6 +51,7 @@ jobs:
         MARKDOWN_FILE_PATTERN: "blogs/*.md"
         EXCLUDE_FILES: "README.md"
         SKIP_DELETION_ON_PERMISSION_ERROR: "true"
+        PUBLISH_ONLY: "true"
       run: |
         echo "🚀 Running scheduled content publication..."
         echo "📋 Platforms: $ENABLED_PLATFORMS"

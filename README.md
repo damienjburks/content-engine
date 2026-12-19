@@ -109,11 +109,14 @@ export EXCLUDE_FILES="README.md,CHANGELOG.md"
 
 # Skip deletion when permission errors occur (default: true)
 export SKIP_DELETION_ON_PERMISSION_ERROR="true"
+
+# Publish new or updated articles without deleting existing posts (default: false)
+export PUBLISH_ONLY="true"
 ```
 
 ## GitHub Actions Setup
 
-This project includes GitHub Actions for automated content publishing. The workflows will automatically publish your content when you push changes to your repository.
+This project includes GitHub Actions for automated content publishing. The workflows publish new and updated articles in publish-only mode, preserving existing platform articles that are absent from the repository.
 
 ### Required Secrets
 
@@ -209,7 +212,7 @@ INFO:src.main:'Another Post' - Skipped (no changes): devto, hashnode
 
 The system automatically detects and processes all markdown files matching your configured pattern. It will:
 
-1. **Remove deleted articles**: Check for articles that no longer have corresponding markdown files and remove them from all platforms
+1. **Remove deleted articles**: Unless `PUBLISH_ONLY=true`, compare platform articles with local Markdown titles and remove articles that have no corresponding title
 2. **Check for existing articles** on each platform
 3. **Create new articles** if none exist
 4. **Update existing articles** only if content has changed
@@ -218,7 +221,9 @@ The system automatically detects and processes all markdown files matching your 
 
 ### Automatic Article Removal
 
-When you delete a markdown file, the Content Engine will automatically:
+When deletion is enabled, the Content Engine compares all published titles against the current Markdown files. Automated GitHub Actions publication sets `PUBLISH_ONLY=true` to preserve articles outside this repository. Review the effect on your platform articles before running the deletion mode.
+
+When you delete a markdown file and run the Content Engine with deletion enabled, it will:
 
 - ✅ **Detect the missing file** by comparing current files with published articles
 - ✅ **Remove from all platforms** where the article exists
