@@ -8,7 +8,7 @@ tags:
   - aws
   - sponsored
 cover: https://raw.githubusercontent.com/damienjburks/content-engine/main/blogs/assets/prevention_first_with_turbot/cover.png
-domain: damienjburks.hashnode.dev
+canonicalUrl: https://dev.to/damienjburks/prevention-first-cloud-security-escaping-alert-fatigue-for-good-using-turbot-4oj2
 saveAsDraft: false
 enableToc: true
 ---

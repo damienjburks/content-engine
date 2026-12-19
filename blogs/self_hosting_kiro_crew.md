@@ -4,7 +4,7 @@ subtitle: "Build a persistent AI crew in your homelab with Docker Compose, Linux
 slug: self-hosting-kiro-crew
 tags: aws, devops, docker, ai
 cover: https://raw.githubusercontent.com/damienjburks/content-engine/main/blogs/assets/self_hosting_kiro_crew/reinvent-2026-kiro-crew-workshop.jpg
-domain: damienjburks.hashnode.dev
+canonicalUrl: https://devsecblueprint.com/walkthroughs/self-hosting-kiro-crew
 saveAsDraft: false
 enableToc: true
 ---

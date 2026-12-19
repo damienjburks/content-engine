@@ -23,6 +23,7 @@ on:
 
 jobs:
   publish:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     
     steps:
@@ -45,10 +46,7 @@ jobs:
         
     - name: 🧪 Run tests (if they exist)
       env:
-        DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
-        HASHNODE_API_KEY: ${{ secrets.HASHNODE_API_KEY }}
-        HASHNODE_USERNAME: ${{ secrets.HASHNODE_USERNAME }}
-        HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
+        DEVTO_API_KEY: "test-key"
       run: |
         if [ -d "tests" ]; then
           uv run pytest tests/ -v || echo "⚠️ Tests failed but continuing with publish"
@@ -60,10 +58,7 @@ jobs:
     - name: 🚀 Publish content to platforms
       env:
         DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
-        HASHNODE_API_KEY: ${{ secrets.HASHNODE_API_KEY }}
-        HASHNODE_USERNAME: ${{ secrets.HASHNODE_USERNAME }}
-        HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
-        ENABLED_PLATFORMS: "devto,hashnode"
+        ENABLED_PLATFORMS: "devto"
         RATE_LIMIT_DELAY: "5"
         MARKDOWN_FILE_PATTERN: "blogs/*.md"
         EXCLUDE_FILES: "README.md"
@@ -124,10 +119,7 @@ jobs:
     - name: 🧪 Test configuration
       env:
         DEVTO_API_KEY: "test-key"
-        HASHNODE_API_KEY: "test-key"
-        HASHNODE_USERNAME: "test-user"
-        HASHNODE_PUBLICATION_ID: "test-id"
-        ENABLED_PLATFORMS: "devto,hashnode"
+        ENABLED_PLATFORMS: "devto"
       run: |
         echo "🧪 Testing configuration parsing..."
         uv run python -c "

@@ -3,7 +3,7 @@ title: SAST Scanning with SonarQube and Docker
 slug: sast-scanning-with-sonarqube-and-docker
 subtitle: Learn how to set up and use SonarQube for Static Application Security Testing (SAST) with Docker.
 cover: https://cdn.hashnode.com/res/hashnode/image/upload/v1716750474233/-LD2XXalL.png?auto=format
-domain: damienjburks.hashnode.dev
+canonicalUrl: https://dev.to/damienjburks/sast-scanning-with-sonarqube-and-docker-4cp7
 tags: docker, cybersecurity, owasp, tutorial
 saveAsDraft: false
 enableToc: true

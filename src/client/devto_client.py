@@ -76,7 +76,8 @@ class DevToClient(PlatformClient):
         else:
             # Backward compatibility with old dict format
             title = post_content["frontmatterData"]["title"]
-            canonical_url = f"https://{post_content['frontmatterData']['domain']}/{post_content['frontmatterData']['slug']}"
+            metadata = post_content["frontmatterData"]
+            canonical_url = PostContent.from_frontmatter(metadata, "").canonical_url
             subtitle = post_content["frontmatterData"]["subtitle"]
             cover = post_content["frontmatterData"]["cover"]
             tags = (
@@ -160,7 +161,8 @@ class DevToClient(PlatformClient):
         else:
             # Backward compatibility with old dict format
             title = post_content["frontmatterData"]["title"]
-            canonical_url = f"https://{post_content['frontmatterData']['domain']}/{post_content['frontmatterData']['slug']}"
+            metadata = post_content["frontmatterData"]
+            canonical_url = PostContent.from_frontmatter(metadata, "").canonical_url
             subtitle = post_content["frontmatterData"]["subtitle"]
             cover = post_content["frontmatterData"]["cover"]
             tags = (

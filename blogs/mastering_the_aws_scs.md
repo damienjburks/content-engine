@@ -4,7 +4,7 @@ subtitle: Mastering the Security Specialty Swiftly!
 slug: mastering-the-aws-security-specialty-exam-quickly
 tags: aws, cybersecurity, certification, beginners
 cover: https://cdn.hashnode.com/res/hashnode/image/upload/v1715459250522/gM-1W5Mnp.jpg?auto=format
-domain: damienjburks.hashnode.dev
+canonicalUrl: https://dev.to/aws-builders/mastering-the-aws-security-specialty-scs-exam-a-quick-guide-2go0
 saveAsDraft: false
 enableToc: true
 ---

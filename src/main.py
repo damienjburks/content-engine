@@ -43,7 +43,7 @@ class PostPublisher:
 
         Args:
             enabled_platforms: List of platform names to enable.
-                             If None, enables all available platforms.
+                             If None, uses the configured platforms (devto by default).
         """
         self.logger = logging.getLogger(__name__)
         self.error_handler = ErrorHandler(self.logger)
@@ -76,7 +76,7 @@ class PostPublisher:
         """
         config = {
             "enabled_platforms": os.environ.get(
-                "ENABLED_PLATFORMS", "devto,hashnode"
+                "ENABLED_PLATFORMS", "devto"
             ).split(","),
             "rate_limit_delay": int(os.environ.get("RATE_LIMIT_DELAY", "5")),
             "markdown_file_pattern": os.environ.get(

@@ -6,11 +6,6 @@ on:
     - cron: '0 9 * * *'
   workflow_dispatch:
     inputs:
-      platforms:
-        description: 'Platforms to publish to (comma-separated)'
-        required: false
-        default: 'devto,hashnode'
-        type: string
       dry_run:
         description: 'Dry run mode (validate only, do not publish)'
         required: false
@@ -43,10 +38,7 @@ jobs:
       if: ${{ !inputs.dry_run }}
       env:
         DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
-        HASHNODE_API_KEY: ${{ secrets.HASHNODE_API_KEY }}
-        HASHNODE_USERNAME: ${{ secrets.HASHNODE_USERNAME }}
-        HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
-        ENABLED_PLATFORMS: ${{ inputs.platforms || 'devto,hashnode' }}
+        ENABLED_PLATFORMS: devto
         RATE_LIMIT_DELAY: "5"
         MARKDOWN_FILE_PATTERN: "blogs/*.md"
         EXCLUDE_FILES: "README.md"
@@ -60,7 +52,7 @@ jobs:
     - name: 🔍 Dry run validation
       if: ${{ inputs.dry_run }}
       env:
-        ENABLED_PLATFORMS: ${{ inputs.platforms || 'devto,hashnode' }}
+        ENABLED_PLATFORMS: devto
       run: |
         echo "🔍 Running in dry-run mode..."
         echo "📋 Would publish to platforms: $ENABLED_PLATFORMS"
@@ -78,7 +70,7 @@ jobs:
         echo "## 📊 Publication Summary" >> $GITHUB_STEP_SUMMARY
         echo "- **Workflow**: Scheduled Publishing" >> $GITHUB_STEP_SUMMARY
         echo "- **Trigger**: ${{ github.event_name }}" >> $GITHUB_STEP_SUMMARY
-        echo "- **Platforms**: ${{ inputs.platforms || 'devto,hashnode' }}" >> $GITHUB_STEP_SUMMARY
+        echo "- **Platforms**: devto" >> $GITHUB_STEP_SUMMARY
         echo "- **Dry Run**: ${{ inputs.dry_run || 'false' }}" >> $GITHUB_STEP_SUMMARY
         echo "- **Timestamp**: $(date -u)" >> $GITHUB_STEP_SUMMARY
         

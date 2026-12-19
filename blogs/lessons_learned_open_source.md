@@ -4,7 +4,7 @@ subtitle: A quick guide on contributing to open source projects!
 slug: a-beginners-guide-to-contributing-to-open-source
 tags: development, opensource, community, beginners
 cover: https://cdn.hashnode.com/res/hashnode/image/upload/v1714356159707/1kEQqxiBf.jpg?auto=format
-domain: damienjburks.hashnode.dev
+canonicalUrl: https://dev.to/damienjburks/a-beginners-guide-to-contributing-to-open-source-projects-4elc
 saveAsDraft: false
 enableToc: true
 ---

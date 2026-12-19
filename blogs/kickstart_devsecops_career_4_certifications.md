@@ -4,7 +4,7 @@ subtitle: 4 Must-Have Certifications to Ignite your DevSecOps Career
 slug: kickstarting-devsecops-career-with-4-certifications
 tags: devsecops, beginners, devops, cybersecurity
 cover: https://cdn.hashnode.com/res/hashnode/image/upload/v1713473788400/tUhK8ZvMa.jpg?auto=format
-domain: damienjburks.hashnode.dev
+canonicalUrl: https://dev.to/damienjburks/kickstarting-your-devsecops-career-the-4-essential-certifications-you-need-3el3
 saveAsDraft: false
 enableToc: true
 ---

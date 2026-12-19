@@ -3,15 +3,14 @@
 ![Build Status](https://img.shields.io/github/actions/workflow/status/damienjburks/content-engine/publish-content.yml?branch=main&style=for-the-badge)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg?style=for-the-badge)](https://www.python.org/downloads/)
 [![dev.to](https://img.shields.io/badge/dev.to-0A0A0A?style=for-the-badge&logo=dev.to&logoColor=white)](https://dev.to/damienjburks)
-[![Hashnode](https://img.shields.io/badge/Hashnode-2962FF?style=for-the-badge&logo=hashnode&logoColor=white)](https://blog.damienjburks.com)
 [![Made with ❤️ using Kiro](https://img.shields.io/badge/Made%20with%20❤️%20using-Kiro-purple.svg?style=for-the-badge)](https://kiro.ai)
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json&style=for-the-badge)](https://github.com/astral-sh/uv)
 
-A Python application for publishing content to multiple platforms (dev.to and Hashnode) simultaneously. This content engine enables creators to reach broader audiences by publishing to multiple platforms while maintaining content consistency and avoiding duplication.
+A Python application for publishing and maintaining articles on dev.to from Markdown files in Git. GitHub Actions publishes new and updated articles automatically.
 
 ## Features
 
-- **Multi-Platform Publishing**: Simultaneously publish to dev.to and Hashnode
+- **DEV Community Publishing**: Publish new and updated articles to dev.to
 - **Intelligent Content Detection**: Automatically detects existing articles and updates only when content changes
 - **Automatic Article Removal**: Removes articles from all platforms when markdown files are deleted
 - **Platform-Specific Transformations**: Handles platform-specific formatting requirements
@@ -57,7 +56,7 @@ uv run pytest --version
 
 ### API Key Setup
 
-The system requires API keys for each platform you want to publish to:
+Publishing requires a DEV Community API key.
 
 #### dev.to Configuration
 
@@ -69,34 +68,15 @@ The system requires API keys for each platform you want to publish to:
 export DEVTO_API_KEY="your_devto_api_key_here"
 ```
 
-#### Hashnode Configuration
-
-1. Go to [Hashnode Developer Settings](https://hashnode.com/settings/developer)
-2. Generate a Personal Access Token
-3. Go to [Hashnode Blog Settings](https://hashnode.com/settings/blogs) to get your Publication ID
-4. Set the environment variables:
-
-```bash
-export HASHNODE_API_KEY="your_hashnode_api_key_here"
-export HASHNODE_USERNAME="your_hashnode_username"
-export HASHNODE_PUBLICATION_ID="your_24_character_publication_id"
-```
-
-**Note**: The Publication ID should be a 24-character hexadecimal string (MongoDB ObjectId format). You can find it using the helper script:
-
-```bash
-python scripts/get_hashnode_publication_id.py
-```
-
-This script will automatically find your publication IDs and show you which one to use.
+Hashnode publishing is disabled in the default configuration and GitHub Actions. The legacy integration remains in the codebase for future use.
 
 ### Optional Configuration
 
 You can customize the behavior with additional environment variables:
 
 ```bash
-# Specify which platforms to use (default: all available)
-export ENABLED_PLATFORMS="devto,hashnode"
+# Publishing platform (default: devto)
+export ENABLED_PLATFORMS="devto"
 
 # Set rate limiting delay between requests (default: 5 seconds)
 export RATE_LIMIT_DELAY="5"
@@ -116,7 +96,7 @@ export PUBLISH_ONLY="true"
 
 ## GitHub Actions Setup
 
-This project includes GitHub Actions for automated content publishing. The workflows publish new and updated articles in publish-only mode, preserving existing platform articles that are absent from the repository.
+This project includes GitHub Actions for automated content publishing. The workflows publish new and updated articles to DEV in publish-only mode, preserving existing articles that are absent from the repository. Tests use placeholder credentials; the publishing job alone receives the real API key.
 
 ### Required Secrets
 
@@ -124,9 +104,6 @@ Set up the following secrets in your GitHub repository settings (`Settings > Sec
 
 ```bash
 DEVTO_API_KEY=your_devto_api_key_here
-HASHNODE_API_KEY=your_hashnode_api_key_here
-HASHNODE_USERNAME=your_hashnode_username
-HASHNODE_PUBLICATION_ID=your_24_character_publication_id
 ```
 
 ### Available Workflows
@@ -149,12 +126,11 @@ HASHNODE_PUBLICATION_ID=your_24_character_publication_id
 
 **Triggers:**
 - Daily at 9 AM UTC (customizable)
-- Manual trigger with platform selection
+- Manual trigger
 - Dry-run mode for validation
 
 **Features:**
 - 📅 Scheduled daily publishing
-- 🎯 Platform selection (devto, hashnode, or both)
 - 🔍 Dry-run mode for testing
 - 📊 Detailed summary reports
 
@@ -164,7 +140,6 @@ You can manually trigger workflows from the GitHub Actions tab:
 
 1. **Force Publish All**: Republish all articles regardless of changes
 2. **Dry Run**: Validate configuration and count files without publishing
-3. **Platform-Specific**: Publish to only dev.to or Hashnode
 
 ### Workflow Security
 
@@ -200,12 +175,12 @@ content-engine
 ### Expected Output
 
 ```text
-INFO:src.main:PostPublisher initialized with platforms: ['devto', 'hashnode']
+INFO:src.main:PostPublisher initialized with platforms: ['devto']
 INFO:src.main:Found 3 markdown files to process
 INFO:src.main:Processing file: blogs/my-awesome-post.md
-INFO:src.main:'My Awesome Post' - Success: devto (created), hashnode (updated)
+INFO:src.main:'My Awesome Post' - Success: devto (created)
 INFO:src.main:Processing file: blogs/another-post.md
-INFO:src.main:'Another Post' - Skipped (no changes): devto, hashnode
+INFO:src.main:'Another Post' - Skipped (no changes): devto
 ```
 
 ### Command Line Options
@@ -233,7 +208,7 @@ When you delete a markdown file and run the Content Engine with deletion enabled
 
 **Example workflow:**
 ```bash
-# You have: blogs/my-article.md (published to dev.to and Hashnode)
+# You have: blogs/my-article.md (published to dev.to)
 rm blogs/my-article.md
 
 # Next time you run content-engine:
@@ -241,22 +216,7 @@ content-engine
 # Output: 
 # INFO: Removing 'My Article' from devto...
 # INFO: ✅ Successfully removed 'My Article' from devto
-# INFO: Removing 'My Article' from hashnode...
-# INFO: ✅ Successfully removed 'My Article' from hashnode
 ```
-
-**Collaborative Blog Handling:**
-
-If you're a contributor (not admin) on a Hashnode publication, you'll see:
-
-```bash
-# INFO: Removing 'My Article' from hashnode...
-# WARNING: ⚠️  Cannot delete article from Hashnode: Insufficient permissions (collaborative blog). 
-#          This article is in a publication where you have contributor access but admin access is required for deletion. 
-#          Please ask a publication admin to delete this article manually.
-```
-
-The system will continue processing other articles and platforms normally.
 
 ## Frontmatter Fields
 
@@ -268,9 +228,11 @@ Your markdown files must include frontmatter with the following supported fields
 ---
 title: "Your Article Title"                    # Article title (required)
 slug: "your-article-slug"                     # URL slug for the article
-domain: "yourblog.hashnode.dev"               # Your Hashnode domain
+canonicalUrl: "https://example.com/your-article-slug" # Original or existing DEV article URL
 ---
 ```
+
+The `canonicalUrl` field specifies the original published article URL. For articles already hosted on DEV, use their actual public DEV URL. For syndicated content, use the original source URL. Legacy `domain` and `slug` fields are still accepted for backward compatibility.
 
 ### Optional Fields
 
@@ -294,7 +256,7 @@ subtitle: "A beginner's guide to Python programming"
 slug: "getting-started-with-python"
 tags: "python, programming, beginners, tutorial"
 cover: "https://example.com/python-cover.jpg"
-domain: "myblog.hashnode.dev"
+canonicalUrl: "https://example.com/getting-started-with-python"
 saveAsDraft: false
 enableToc: true
 seriesName: "Python Fundamentals"
@@ -312,7 +274,7 @@ content-engine/
 ├── src/
 │   ├── client/                    # Platform-specific API clients
 │   │   ├── devto_client.py       # dev.to API integration
-│   │   └── hashnode_client.py    # Hashnode GraphQL API integration
+│   │   └── hashnode_client.py    # Legacy Hashnode GraphQL integration (disabled by default)
 │   ├── interfaces/                # Abstract interfaces
 │   │   ├── platform_client.py    # Platform client interface
 │   │   └── content_processor.py  # Content processing interface
@@ -427,7 +389,7 @@ curl -H "api-key: $DEVTO_API_KEY" https://dev.to/api/articles/me
 
 #### Rate Limiting
 
-**Problem**: `Rate limit exceeded for platform: hashnode`
+**Problem**: `Rate limit exceeded for platform: devto`
 
 **Solution**:
 
@@ -468,7 +430,7 @@ uv add hypothesis
 ---
 title: "Your Title Here"  # This field is required
 slug: "your-slug"         # This field is required
-domain: "your.domain"     # This field is required
+canonicalUrl: "https://example.com/your-slug" # Original article URL
 ---
 ```
 
@@ -479,26 +441,6 @@ domain: "your.domain"     # This field is required
 - Ensure your API key has write permissions
 - Check that your account is in good standing
 - Verify article content meets dev.to guidelines
-
-**Hashnode Issues**:
-
-- Confirm both `HASHNODE_API_KEY` and `HASHNODE_USERNAME` are set
-- Verify your Hashnode publication exists
-- Check that your API token has publication permissions
-
-#### Collaborative Blog Permission Issues
-
-**Problem**: `User does not have the minimum required role in the publication`
-
-**Solution**:
-
-This occurs when you're a contributor on a Hashnode publication but don't have admin access. The system will automatically skip deletion for these articles and log a warning.
-
-- **For your own publications**: You have full admin access and can delete articles
-- **For collaborative publications**: Only admins can delete articles
-- **Workaround**: Ask the publication admin to delete the article manually, or leave it published
-
-The system will continue processing other articles normally. This is expected behavior for collaborative blogs.
 
 ### Debug Mode
 

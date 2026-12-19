@@ -4,7 +4,7 @@ subtitle: Defining SAST and DAST in Layman's terms for DevSecOps Professionals
 slug: exploring-world-of-sast-and-dast
 tags: devsecops, cybersecurity, sast, dast
 cover: https://cdn.hashnode.com/res/hashnode/image/upload/v1712457482240/ROloDJ_Yo.jpg?auto=format
-domain: damienjburks.hashnode.dev
+canonicalUrl: https://dev.to/damienjburks/exploring-the-world-of-sast-and-dast-with-a-devsecops-twist-4f2
 saveAsDraft: false
 enableToc: true
 seriesSlug: sast-dast-docker

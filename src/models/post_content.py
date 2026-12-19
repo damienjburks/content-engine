@@ -46,7 +46,11 @@ class PostContent:
         elif not isinstance(tags, list):
             tags = []
 
-        canonical_url = f"https://{frontmatter_data.get('domain', '')}/{frontmatter_data.get('slug', '')}"
+        domain = frontmatter_data.get("domain", "")
+        slug = frontmatter_data.get("slug", "")
+        canonical_url = frontmatter_data.get("canonicalUrl") or (
+            f"https://{domain}/{slug}" if domain and slug else ""
+        )
 
         return cls(
             title=frontmatter_data.get("title", ""),

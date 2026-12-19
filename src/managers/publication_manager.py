@@ -316,6 +316,13 @@ class PublicationManager:
                 "cover_image", ""
             )
 
+            # Existing DEV articles must also be updated when their canonical URL changes.
+            canonical_changed = (
+                platform_name == "devto"
+                and "canonical_url" in existing_article
+                and post_content.canonical_url != existing_article["canonical_url"]
+            )
+
             changes_detected = any(
                 [
                     title_changed,
@@ -323,6 +330,7 @@ class PublicationManager:
                     tags_changed,
                     published_changed,
                     cover_changed,
+                    canonical_changed,
                 ]
             )
 
@@ -338,6 +346,8 @@ class PublicationManager:
                     change_details.append("publication status")
                 if cover_changed:
                     change_details.append("cover image")
+                if canonical_changed:
+                    change_details.append("canonical URL")
 
                 self.logger.debug(
                     f"Changes detected in {platform_name}: {', '.join(change_details)}"
